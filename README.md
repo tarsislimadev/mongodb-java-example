@@ -1,1 +1,5 @@
-# mongodb-java-example
+# MongoDB Example (in Java)
+
+## license
+
+[MIT](./LICENSE)

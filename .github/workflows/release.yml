@@ -30,9 +30,11 @@ jobs:
       - name: Create release if it doesn't exist
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes
+          VERSION: ${{ inputs.version }}
+        run: gh release view "$VERSION" >/dev/null 2>&1 || gh release create "$VERSION" --target "$GITHUB_SHA" --generate-notes
 
       - name: Upload JAR to release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "$GITHUB_REF_NAME" target/*.jar --clobber
+          VERSION: ${{ inputs.version }}
+        run: gh release upload "$VERSION" target/*.jar --clobber
